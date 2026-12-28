@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
   const to = process.env.CONTACT_TO_EMAIL;
   const from =
     process.env.CONTACT_FROM_EMAIL ??
-    "Optivdev <onboarding@resend.dev>";
+    "OptivDev <noreply@optivdev.web.id>";
 
   if (!apiKey || !to) {
     return json({ ok: false, fallback: true });

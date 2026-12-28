@@ -56,8 +56,8 @@ function fallbackReply(userText: string, lang: Lang): string {
 
   if (/ai|chatbot|integrasi|gemini|otomasi|automation/.test(q)) {
     return id
-      ? "Kami mengintegrasikan AI seperti asisten pelanggan, tanya jawab dokumen, dan ringkasan data otomatis — ke website baru maupun sistem yang sudah berjalan. Mau saya arahkan ke tim untuk detail?"
-      : "We integrate AI such as customer assistants, document Q&A, and automatic data summaries — into new websites or existing systems. Want me to point you to the team for details?";
+      ? "Kami mengintegrasikan AI seperti asisten pelanggan, tanya jawab dokumen, dan ringkasan data otomatis ke website baru maupun sistem yang sudah berjalan. Mau saya arahkan ke tim untuk detail?"
+      : "We integrate AI such as customer assistants, document Q&A, and automatic data summaries into new websites or existing systems. Want me to point you to the team for details?";
   }
 
   if (/lama|waktu|durasi|timeline|proses|process|how long/.test(q)) {

@@ -4,8 +4,8 @@ export const siteConfig = {
     /\/$/,
     "",
   ),
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "6281234567890",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "klinikit80@gmail.com",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "6287857428178",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "halo@optivdev.web.id",
   location: process.env.NEXT_PUBLIC_LOCATION ?? "Remote, Indonesia",
   socials: {
     github: "https://github.com/skhis008",
