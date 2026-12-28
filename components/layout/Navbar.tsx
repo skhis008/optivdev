@@ -34,7 +34,7 @@ export function Navbar() {
             scrolled ? "shadow-[var(--shadow)]" : "shadow-[var(--shadow-sm)]"
           }`}
         >
-          <a href="#top" className="mr-auto sm:mr-0" aria-label="Klinik IT Udinus">
+          <a href="#top" className="mr-auto sm:mr-0" aria-label="Optivdev">
             <Wordmark compact />
           </a>
 

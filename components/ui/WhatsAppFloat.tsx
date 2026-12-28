@@ -7,8 +7,8 @@ export function WhatsAppFloat() {
   const { lang, t } = useLang();
   const message =
     lang === "id"
-      ? "Halo Klinik IT Udinus, saya ingin konsultasi soal website atau integrasi AI."
-      : "Hi Klinik IT Udinus, I would like to consult about a website or AI integration.";
+      ? "Halo Optivdev, saya ingin konsultasi soal website atau integrasi AI."
+      : "Hi Optivdev, I would like to consult about a website or AI integration.";
 
   return (
     <a

@@ -25,8 +25,8 @@ export function Contact() {
 
   const waMessage =
     lang === "id"
-      ? "Halo Klinik IT Udinus, saya ingin konsultasi soal website."
-      : "Hi Klinik IT Udinus, I would like to consult about a website.";
+      ? "Halo Optivdev, saya ingin konsultasi soal website."
+      : "Hi Optivdev, I would like to consult about a website.";
 
   const update =
     (key: keyof typeof initial) =>

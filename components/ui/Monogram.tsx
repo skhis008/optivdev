@@ -5,7 +5,7 @@ export function Monogram({ size = 36 }: { size?: number }) {
       height={size}
       viewBox="0 0 64 64"
       role="img"
-      aria-label="Klinik IT Udinus"
+      aria-label="Optivdev"
       className="shrink-0"
     >
       <defs>
@@ -25,13 +25,8 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
       <Monogram size={compact ? 30 : 36} />
-      <span className="flex items-baseline gap-2">
-        <span className="font-display text-[1.3rem] font-extrabold leading-none tracking-[-0.04em] text-ink">
-          Klinik IT
-        </span>
-        <span className="rounded-full bg-brand/10 px-2 py-1 text-[0.55rem] font-bold uppercase leading-none tracking-[0.18em] text-brand">
-          Udinus
-        </span>
+      <span className="font-display text-[1.3rem] font-extrabold leading-none tracking-[-0.04em] text-ink">
+        Optivdev
       </span>
     </span>
   );

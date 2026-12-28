@@ -16,8 +16,8 @@ export function Footer() {
   const year = new Date().getFullYear();
   const waMessage =
     lang === "id"
-      ? "Halo Klinik IT Udinus, saya ingin konsultasi soal website."
-      : "Hi Klinik IT Udinus, I would like to consult about a website.";
+      ? "Halo Optivdev, saya ingin konsultasi soal website."
+      : "Hi Optivdev, I would like to consult about a website.";
 
   return (
     <footer className="px-3 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-14">
@@ -114,9 +114,9 @@ export function Footer() {
 
         <div className="flex flex-col gap-2 border-t border-line-2 px-6 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-14">
           <span>
-            © {year} Klinik IT Udinus. {t.footer.rights}
+            © {year} Optivdev. {t.footer.rights}
           </span>
-          <span>Klinik IT Udinus</span>
+          <span>Optivdev</span>
         </div>
       </div>
     </footer>
