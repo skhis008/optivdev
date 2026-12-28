@@ -8,38 +8,36 @@ import { Icon } from "@/components/ui/Icon";
 export function Pillars() {
   const { t } = useLang();
   const icons = ["code", "sparkles"] as const;
+  const tones = ["tm-way-teal", "tm-way-amber"];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-20">
       <SectionHeading
         eyebrow={t.pillars.eyebrow}
         title={t.pillars.title}
         subtitle={t.pillars.subtitle}
-        align="left"
       />
 
-      <div className="mt-11 grid gap-5 md:grid-cols-2">
+      <div className="mt-11 grid gap-5 lg:grid-cols-2">
         {t.pillars.items.map((item, i) => (
           <Reveal key={item.title} delay={i * 0.08}>
-            <article className="glass flex h-full flex-col rounded-3xl p-7 sm:p-9">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
-                <Icon name={icons[i]} size={24} />
+            <article className={`tm-way ${tones[i]} h-full p-7 sm:p-9`}>
+              <span
+                className={`tm-tile inline-flex h-[60px] w-[60px] items-center justify-center rounded-[18px] ${
+                  i === 1 ? "tm-tile-amber" : ""
+                }`}
+              >
+                <Icon name={icons[i]} size={26} />
               </span>
-              <h3 className="mt-5 font-display text-2xl font-bold text-ink">
+              <h3 className="mt-5 font-display text-[clamp(24px,2.4vw,32px)] font-semibold leading-[1.08] tracking-[-0.035em] text-ink">
                 {item.title}
               </h3>
-              <p className="mt-2 leading-relaxed text-muted">{item.desc}</p>
-              <ul className="mt-6 space-y-0">
+              <p className="mt-2.5 text-base leading-[1.45] text-ink-2">
+                {item.desc}
+              </p>
+              <ul className="tm-check-list mt-6">
                 {item.points.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-3 border-t border-line/70 py-3.5 text-sm font-semibold text-ink"
-                  >
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
-                      <Icon name="check" size={13} />
-                    </span>
-                    {point}
-                  </li>
+                  <li key={point}>{point}</li>
                 ))}
               </ul>
             </article>

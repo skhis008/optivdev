@@ -25,8 +25,8 @@ export function Contact() {
 
   const waMessage =
     lang === "id"
-      ? "Halo Optivweb, saya ingin konsultasi soal website."
-      : "Hi Optivweb, I would like to consult about a website.";
+      ? "Halo Klinik IT Udinus, saya ingin konsultasi soal website."
+      : "Hi Klinik IT Udinus, I would like to consult about a website.";
 
   const update =
     (key: keyof typeof initial) =>
@@ -64,22 +64,18 @@ export function Contact() {
     }
   }
 
-  const fieldClass =
-    "w-full rounded-xl border border-line bg-white/70 px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
+  const fieldClass = "tm-input";
 
   return (
-    <section id="kontak" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="kontak" className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-20">
       <Reveal>
-        <div className="glass grid gap-10 rounded-[2rem] p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr]">
+        <div className="tm-card grid gap-10 rounded-[36px] p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr]">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white/60 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              {t.contact.eyebrow}
-            </span>
-            <h2 className="mt-4 font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight text-ink text-balance">
+            <span className="tm-eyebrow">{t.contact.eyebrow}</span>
+            <h2 className="mt-5 font-display text-[clamp(32px,3.6vw,48px)] font-semibold leading-[1.03] tracking-[-0.045em] text-ink text-balance">
               {t.contact.title}
             </h2>
-            <p className="mt-3 max-w-md leading-relaxed text-muted">
+            <p className="mt-4 max-w-md text-[16px] leading-[1.5] text-muted">
               {t.contact.subtitle}
             </p>
 
@@ -87,26 +83,26 @@ export function Contact() {
               href={whatsappLink(waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/20 transition-colors hover:bg-brand-deep"
+              className="tm-btn tm-btn-dark mt-6"
             >
               <Icon name="chat" size={18} />
               {t.contact.whatsapp}
             </a>
 
-            <ul className="mt-7 space-y-3 text-sm">
+            <ul className="mt-8 space-y-3 text-sm">
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
                   className="inline-flex items-center gap-2.5 font-medium text-muted transition-colors hover:text-ink"
                 >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                  <span className="tm-tile tm-tile-soft inline-flex h-9 w-9 items-center justify-center rounded-[12px]">
                     <Icon name="mail" size={16} />
                   </span>
                   {siteConfig.email}
                 </a>
               </li>
               <li className="inline-flex items-center gap-2.5 font-medium text-muted">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                <span className="tm-tile tm-tile-soft inline-flex h-9 w-9 items-center justify-center rounded-[12px]">
                   <Icon name="map-pin" size={16} />
                 </span>
                 {siteConfig.location}
@@ -117,7 +113,7 @@ export function Contact() {
           <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className="mb-1.5 block text-xs font-bold text-ink">
+                <label htmlFor="name" className="mb-1.5 block text-xs font-semibold text-ink-2">
                   {f.name}
                 </label>
                 <input
@@ -133,7 +129,7 @@ export function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-xs font-bold text-ink">
+                <label htmlFor="email" className="mb-1.5 block text-xs font-semibold text-ink-2">
                   {f.email}
                 </label>
                 <input
@@ -153,7 +149,7 @@ export function Contact() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="phone" className="mb-1.5 block text-xs font-bold text-ink">
+                <label htmlFor="phone" className="mb-1.5 block text-xs font-semibold text-ink-2">
                   {f.phone}
                 </label>
                 <input
@@ -169,7 +165,7 @@ export function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="service" className="mb-1.5 block text-xs font-bold text-ink">
+                <label htmlFor="service" className="mb-1.5 block text-xs font-semibold text-ink-2">
                   {f.service}
                 </label>
                 <select
@@ -190,7 +186,7 @@ export function Contact() {
             </div>
 
             <div>
-              <label htmlFor="message" className="mb-1.5 block text-xs font-bold text-ink">
+              <label htmlFor="message" className="mb-1.5 block text-xs font-semibold text-ink-2">
                 {f.message}
               </label>
               <textarea
@@ -220,7 +216,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-70"
+              className="tm-btn tm-btn-dark tm-btn-block mt-1 disabled:cursor-not-allowed"
             >
               {status === "sending" ? f.sending : f.submit}
               {status === "sending" ? null : <Icon name="send" size={16} />}
@@ -228,17 +224,17 @@ export function Contact() {
 
             <div aria-live="polite" className="min-h-0">
               {status === "success" ? (
-                <p className="rounded-xl border border-brand/20 bg-brand/10 px-4 py-3 text-sm font-medium text-brand-deep">
+                <p className="rounded-[14px] border border-brand/20 bg-brand-tint px-4 py-3 text-sm font-medium text-brand-deep">
                   {f.success}
                 </p>
               ) : null}
               {status === "error" ? (
-                <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+                <p className="rounded-[14px] border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
                   {f.error}
                 </p>
               ) : null}
               {status === "fallback" ? (
-                <p className="rounded-xl border border-accent/30 bg-accent-soft/50 px-4 py-3 text-sm font-medium text-ink">
+                <p className="rounded-[14px] border border-accent/30 bg-accent-soft/50 px-4 py-3 text-sm font-medium text-ink">
                   {f.fallback}{" "}
                   <a
                     href={whatsappLink(waMessage)}

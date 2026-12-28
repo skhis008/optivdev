@@ -20,11 +20,11 @@ export function ProjectCard({
   viewCase: string;
 }) {
   return (
-    <article className="glass group flex h-full flex-col overflow-hidden rounded-3xl transition-transform duration-500 hover:-translate-y-1.5">
+    <article className="tm-card tm-card-hover group flex h-full flex-col overflow-hidden">
       <button
         type="button"
         onClick={onOpen}
-        className="relative block h-52 w-full overflow-hidden"
+        className="relative block h-52 w-full overflow-hidden border-b border-line-2"
         aria-label={`${viewCase}: ${project.title}`}
       >
         <Image
@@ -32,24 +32,23 @@ export function ProjectCard({
           alt={project.title}
           fill
           sizes="(max-width: 768px) 100vw, 380px"
-          className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wide text-brand backdrop-blur">
+        <span className="tm-pill absolute left-3 top-3 bg-white/90 text-brand shadow-[var(--shadow-sm)] backdrop-blur">
           {categoryLabel[project.category]}
         </span>
       </button>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl font-bold text-ink">{project.title}</h3>
-        <p className="mt-1 text-sm font-medium text-brand">{project.subtitle}</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted">{project.summary}</p>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <h3 className="font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">
+          {project.title}
+        </h3>
+        <p className="mt-1.5 text-sm font-semibold text-brand">{project.subtitle}</p>
+        <p className="mt-3 text-[15px] leading-[1.45] text-muted">{project.summary}</p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className="mt-5 flex flex-wrap gap-1.5">
           {project.stack.slice(0, 4).map((s) => (
-            <span
-              key={s}
-              className="rounded-full border border-line/80 bg-white/50 px-2.5 py-1 text-[0.7rem] font-semibold text-muted"
-            >
+            <span key={s} className="tm-pill">
               {s}
             </span>
           ))}
@@ -58,7 +57,7 @@ export function ProjectCard({
         <button
           type="button"
           onClick={onOpen}
-          className="mt-5 inline-flex items-center gap-1.5 self-start text-sm font-bold text-brand transition-colors hover:text-brand-deep"
+          className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-brand transition-colors hover:text-brand-deep"
         >
           {viewCase}
           <Icon name="arrow-right" size={16} />

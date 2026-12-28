@@ -78,7 +78,8 @@ export async function POST(req: NextRequest) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from =
-    process.env.CONTACT_FROM_EMAIL ?? "Optivweb <onboarding@resend.dev>";
+    process.env.CONTACT_FROM_EMAIL ??
+    "Klinik IT Udinus <onboarding@resend.dev>";
 
   if (!apiKey || !to) {
     return json({ ok: false, fallback: true });
@@ -94,7 +95,7 @@ export async function POST(req: NextRequest) {
 
   const html = `
     <div style="font-family:Arial,sans-serif;line-height:1.6;color:#0C2B30">
-      <h2 style="margin:0 0 12px;color:#0E7490">Pesan baru dari situs Optivweb</h2>
+      <h2 style="margin:0 0 12px;color:#0E7490">Pesan baru dari situs Klinik IT Udinus</h2>
       <table style="border-collapse:collapse">
         <tr><td style="padding:4px 12px 4px 0;font-weight:bold">Nama</td><td>${safe.name}</td></tr>
         <tr><td style="padding:4px 12px 4px 0;font-weight:bold">Email</td><td>${safe.email}</td></tr>
@@ -111,7 +112,7 @@ export async function POST(req: NextRequest) {
     const { error } = await resend.emails.send({
       from,
       to,
-      subject: `[Optivweb] Pesan baru dari ${cleanText(data.name, 120)}`,
+      subject: `[Klinik IT Udinus] Pesan baru dari ${cleanText(data.name, 120)}`,
       replyTo: data.email,
       html,
     });

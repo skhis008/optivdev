@@ -55,6 +55,72 @@ const id: Project[] = [
     ],
   },
   {
+    id: "kafe-kita",
+    title: "Kafe Kita",
+    subtitle: "Landing page coffee shop dengan menu, cerita brand, dan reservasi",
+    category: "frontend",
+    summary:
+      "Landing page satu halaman untuk kafe artisan: hero sinematik, katalog menu dengan harga, cerita brand, info lokasi, dan formulir reservasi yang responsif.",
+    description:
+      "Saya membangun landing page untuk Kafe Kita, coffee shop dengan identitas hangat dan elegan. Halaman menampilkan menu andalan lengkap dengan kategori dan harga, cerita di balik brand, jam operasional, hingga formulir reservasi. Tampilan dirancang responsif dengan animasi halus saat halaman digulir.",
+    architecture: [
+      "Dibangun dengan Nuxt sebagai landing page statis yang ringan dan cepat",
+      "Tailwind CSS untuk tata letak responsif dengan palet gelap, krem, dan aksen cokelat",
+      "Animasi reveal saat scroll dengan AOS dan komponen menu yang tersusun modular",
+      "Formulir reservasi untuk nama, WhatsApp, tanggal, dan jumlah tamu",
+    ],
+    highlights: [
+      "Enam menu signature dengan kategori, deskripsi, dan harga yang mudah dipindai",
+      "Bagian cerita brand, info lokasi, jam operasional, dan tautan Google Maps",
+      "Animasi scroll halus tanpa mengorbankan keterbacaan di layar ponsel",
+    ],
+    challenges:
+      "Menyeimbangkan foto suasana berukuran besar, tipografi serif, dan animasi scroll agar halaman tetap terasa hangat, cepat, dan nyaman dibaca di layar kecil.",
+    role: "Frontend Engineer",
+    stack: ["Nuxt", "Vue", "Tailwind CSS", "AOS"],
+    demoUrl: "https://portfolio-landing-page-toko-kopi-sederhana.vercel.app/",
+    image: "/projects/toko-kopi.png",
+    featured: true,
+    metrics: [
+      { label: "Framework", value: "Nuxt" },
+      { label: "Fokus", value: "Landing Page" },
+      { label: "Menu", value: "6 Signature" },
+    ],
+  },
+  {
+    id: "umkm-lokal",
+    title: "UMKMLokal",
+    subtitle: "Landing page UMKM untuk memperkenalkan produk pengrajin lokal",
+    category: "frontend",
+    summary:
+      "Landing page profil dan katalog UMKM lokal dengan hero, cerita brand, katalog produk berkategori, ulasan pembeli, serta kontak langsung lewat WhatsApp.",
+    description:
+      "UMKMLokal adalah landing page untuk memperkenalkan produk kerajinan, kopi, dan batik dari pengrajin Indonesia. Saya menyusun struktur konten dari hero, cerita brand, katalog dengan tab kategori, ulasan pelanggan, hingga bagian kontak dan lokasi yang terhubung ke WhatsApp.",
+    architecture: [
+      "Frontend Nuxt untuk company profile dan katalog produk UMKM",
+      "Tailwind CSS dengan aksen emerald, kartu membulat, dan layout responsif",
+      "Katalog dengan tab kategori: Kopi, Kerajinan, Batik, Tas, dan Madu",
+      "Data produk diambil dari REST API terpisah dan tombol kontak mengarah ke WhatsApp",
+    ],
+    highlights: [
+      "Hero dengan statistik mitra, produk terjual, dan rating pelanggan",
+      "Cerita brand, katalog berkategori, serta testimoni pembeli dalam satu halaman",
+      "Kontak cepat lewat WhatsApp dan informasi lokasi galeri",
+    ],
+    challenges:
+      "Menyusun banyak bagian informasi—cerita brand, katalog, ulasan, dan kontak—tetap rapi dan mudah dinavigasi dalam satu landing page yang ringan.",
+    role: "Frontend Engineer",
+    stack: ["Nuxt", "Vue", "Tailwind CSS", "REST API"],
+    demoUrl: "https://portfolio-umkm-sederhana-rio.vercel.app/",
+    image: "/projects/umkm-lokal.png",
+    featured: true,
+    metrics: [
+      { label: "Framework", value: "Nuxt" },
+      { label: "Fokus", value: "Katalog UMKM" },
+      { label: "Kategori", value: "5 Kategori" },
+    ],
+  },
+  {
     id: "fastapi-ai-service",
     title: "FastAPI AI Service",
     subtitle: "Layanan Python ringan untuk mengintegrasikan fitur AI",
@@ -188,6 +254,72 @@ const en: Project[] = [
       { label: "Backend", value: "Go + Gin" },
       { label: "AI", value: "Gemini SDK" },
       { label: "Focus", value: "Backend API" },
+    ],
+  },
+  {
+    id: "kafe-kita",
+    title: "Kafe Kita",
+    subtitle: "Coffee shop landing page with menu, brand story, and reservations",
+    category: "frontend",
+    summary:
+      "A single-page landing site for an artisan coffee shop: cinematic hero, priced menu catalog, brand story, location info, and a responsive reservation form.",
+    description:
+      "I built the landing page for Kafe Kita, a coffee shop with a warm and elegant identity. The page presents signature menus with categories and prices, the story behind the brand, opening hours, and a reservation form. The layout is responsive with smooth scroll animations.",
+    architecture: [
+      "Built with Nuxt as a lightweight, fast static landing page",
+      "Tailwind CSS for a responsive layout with dark, cream, and brown accents",
+      "Scroll reveal animations with AOS and modular menu components",
+      "Reservation form for name, WhatsApp number, date, and guest count",
+    ],
+    highlights: [
+      "Six signature menus with categories, descriptions, and easy-to-scan prices",
+      "Brand story, location info, opening hours, and a Google Maps link",
+      "Smooth scroll animations without sacrificing readability on phones",
+    ],
+    challenges:
+      "Balancing large atmospheric photos, serif typography, and scroll animations so the page stays warm, fast, and comfortable to read on small screens.",
+    role: "Frontend Engineer",
+    stack: ["Nuxt", "Vue", "Tailwind CSS", "AOS"],
+    demoUrl: "https://portfolio-landing-page-toko-kopi-sederhana.vercel.app/",
+    image: "/projects/toko-kopi.png",
+    featured: true,
+    metrics: [
+      { label: "Framework", value: "Nuxt" },
+      { label: "Focus", value: "Landing Page" },
+      { label: "Menu", value: "6 Signature" },
+    ],
+  },
+  {
+    id: "umkm-lokal",
+    title: "UMKMLokal",
+    subtitle: "UMKM landing page showcasing local artisan products",
+    category: "frontend",
+    summary:
+      "A profile and catalog landing page for local UMKM businesses with a hero, brand story, categorized product catalog, customer reviews, and direct WhatsApp contact.",
+    description:
+      "UMKMLokal is a landing page introducing crafts, coffee, and batik from Indonesian artisans. I structured the content from the hero and brand story to a catalog with category tabs, customer reviews, and a contact and location section linked to WhatsApp.",
+    architecture: [
+      "Nuxt frontend for an UMKM company profile and product catalog",
+      "Tailwind CSS with emerald accents, rounded cards, and a responsive layout",
+      "Catalog with category tabs: Coffee, Crafts, Batik, Bags, and Honey",
+      "Product data fetched from a separate REST API and contact button linked to WhatsApp",
+    ],
+    highlights: [
+      "Hero with partner, products-sold, and customer-rating statistics",
+      "Brand story, categorized catalog, and buyer testimonials on one page",
+      "Quick WhatsApp contact and gallery location information",
+    ],
+    challenges:
+      "Organizing lots of information—brand story, catalog, reviews, and contact—so it stays tidy and easy to navigate on a single lightweight landing page.",
+    role: "Frontend Engineer",
+    stack: ["Nuxt", "Vue", "Tailwind CSS", "REST API"],
+    demoUrl: "https://portfolio-umkm-sederhana-rio.vercel.app/",
+    image: "/projects/umkm-lokal.png",
+    featured: true,
+    metrics: [
+      { label: "Framework", value: "Nuxt" },
+      { label: "Focus", value: "UMKM Catalog" },
+      { label: "Categories", value: "5 Categories" },
     ],
   },
   {

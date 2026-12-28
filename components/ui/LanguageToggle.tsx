@@ -15,7 +15,7 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label={t.langLabel}
-      className={`flex items-center rounded-full border border-white/80 bg-white/50 p-1 ${className}`}
+      className={`flex items-center rounded-[11px] border border-line bg-mist p-0.5 ${className}`}
     >
       {options.map((opt) => {
         const active = lang === opt.value;
@@ -25,9 +25,9 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
             type="button"
             onClick={() => setLang(opt.value)}
             aria-pressed={active}
-            className={`min-w-9 rounded-full px-2.5 py-1 text-xs font-bold transition-colors ${
+            className={`min-w-8 rounded-[8px] px-2 py-1 text-[11px] font-bold leading-none transition-colors ${
               active
-                ? "bg-brand text-white shadow-sm"
+                ? "bg-ink text-white shadow-sm"
                 : "text-muted hover:text-ink"
             }`}
           >

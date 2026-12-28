@@ -56,7 +56,7 @@ export function ProjectModal({
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { y: 32, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-[#f8fbfa] shadow-2xl sm:rounded-3xl"
+            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-[28px] border border-line bg-white shadow-2xl sm:rounded-[28px]"
           >
             <div className="relative h-56 w-full overflow-hidden sm:h-64">
               <Image
@@ -67,7 +67,7 @@ export function ProjectModal({
                 className="object-cover object-top"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#f8fbfa] via-[#f8fbfa]/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent" />
               <button
                 type="button"
                 onClick={onClose}
@@ -80,7 +80,7 @@ export function ProjectModal({
                 <span className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand">
                   {labels.modalNote}
                 </span>
-                <h2 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
+                <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
                   {project.title}
                 </h2>
               </div>
@@ -94,12 +94,12 @@ export function ProjectModal({
                 {project.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-2xl border border-line/70 bg-white/70 px-3 py-3 text-center"
+                    className="rounded-[16px] border border-line bg-mist/60 px-3 py-3 text-center"
                   >
                     <div className="text-[0.65rem] font-semibold uppercase tracking-wide text-muted">
                       {m.label}
                     </div>
-                    <div className="mt-1 text-sm font-bold text-ink">{m.value}</div>
+                    <div className="mt-1 text-sm font-semibold text-ink">{m.value}</div>
                   </div>
                 ))}
               </div>
@@ -110,10 +110,7 @@ export function ProjectModal({
                 </h3>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {project.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="rounded-full border border-line/80 bg-white/60 px-2.5 py-1 text-xs font-semibold text-muted"
-                    >
+                    <span key={s} className="tm-pill">
                       {s}
                     </span>
                   ))}
@@ -141,7 +138,7 @@ export function ProjectModal({
                   <ul className="mt-3 space-y-2.5">
                     {project.highlights.map((h) => (
                       <li key={h} className="flex gap-2.5 text-sm leading-relaxed text-muted">
-                        <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent">
+                        <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
                           <Icon name="check" size={11} />
                         </span>
                         {h}
@@ -151,7 +148,7 @@ export function ProjectModal({
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-brand/15 bg-brand/5 p-4">
+              <div className="mt-6 rounded-[16px] border border-brand/15 bg-brand-tint p-4">
                 <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-brand">
                   {labels.challenge}
                 </h3>
@@ -166,7 +163,7 @@ export function ProjectModal({
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-deep"
+                    className="tm-btn tm-btn-dark tm-btn-sm"
                   >
                     {labels.visitDemo}
                     <Icon name="arrow-up-right" size={16} />
@@ -177,7 +174,7 @@ export function ProjectModal({
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-white"
+                    className="tm-btn tm-btn-ghost tm-btn-sm"
                   >
                     {labels.visitCode}
                     <Icon name="arrow-up-right" size={16} />

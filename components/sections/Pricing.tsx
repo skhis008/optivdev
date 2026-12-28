@@ -6,10 +6,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Icon } from "@/components/ui/Icon";
 
 export function Pricing() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const featuredLabel = lang === "id" ? "Paling dipilih" : "Most picked";
 
   return (
-    <section id="paket" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="paket" className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-20">
       <SectionHeading
         eyebrow={t.pricing.eyebrow}
         title={t.pricing.title}
@@ -18,47 +19,33 @@ export function Pricing() {
 
       <div className="mt-11 grid items-stretch gap-5 lg:grid-cols-3">
         {t.pricing.plans.map((plan, i) => (
-          <Reveal key={plan.name} delay={i * 0.07}>
+          <Reveal key={plan.name} delay={i * 0.07} className="h-full">
             <article
-              className={`flex h-full flex-col rounded-3xl p-7 sm:p-8 ${
-                plan.featured
-                  ? "glass-dark text-white shadow-xl"
-                  : "glass text-ink"
+              className={`flex h-full flex-col rounded-[28px] p-7 sm:p-8 ${
+                plan.featured ? "tm-card tm-plan-featured" : "tm-card tm-card-hover"
               }`}
             >
               {plan.featured ? (
-                <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white">
+                <span className="tm-pill tm-pill-brand mb-3 w-fit">
                   <Icon name="sparkles" size={12} />
-                  {t.pricing.eyebrow}
+                  {featuredLabel}
                 </span>
               ) : null}
-              <h3 className="font-display text-2xl font-bold">{plan.name}</h3>
-              <p
-                className={`mt-1.5 text-sm leading-relaxed ${
-                  plan.featured ? "text-white/80" : "text-muted"
-                }`}
-              >
-                {plan.tagline}
-              </p>
-              <div className="mt-5 font-display text-3xl font-extrabold">
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink">
+                {plan.name}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{plan.tagline}</p>
+              <div className="mt-5 font-display text-[34px] font-semibold leading-none tracking-[-0.03em] text-ink">
                 {plan.price}
               </div>
-              <ul className="mt-5 space-y-0">
+              <ul className="mb-6 mt-6 space-y-0">
                 {plan.features.map((feature) => (
                   <li
                     key={feature}
-                    className={`flex items-start gap-2.5 border-t py-3 text-sm font-medium ${
-                      plan.featured ? "border-white/15" : "border-line/70"
-                    }`}
+                    className="flex items-start gap-2.5 border-t border-line-2 py-3 text-sm font-medium text-ink-2"
                   >
-                    <span
-                      className={`mt-0.5 inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full ${
-                        plan.featured
-                          ? "bg-white/20 text-white"
-                          : "bg-brand/10 text-brand"
-                      }`}
-                    >
-                      <Icon name="check" size={11} />
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                      <Icon name="check" size={12} />
                     </span>
                     {feature}
                   </li>
@@ -66,10 +53,8 @@ export function Pricing() {
               </ul>
               <a
                 href="#kontak"
-                className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-colors ${
-                  plan.featured
-                    ? "bg-white text-brand-deep hover:bg-white/90"
-                    : "border border-brand/30 bg-white/50 text-ink hover:bg-white"
+                className={`tm-btn tm-btn-block mt-auto ${
+                  plan.featured ? "tm-btn-dark" : "tm-btn-ghost"
                 }`}
               >
                 {plan.cta}
@@ -81,7 +66,7 @@ export function Pricing() {
       </div>
 
       <Reveal delay={0.1}>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-muted">
+        <p className="mx-auto mt-6 max-w-2xl text-center text-[13px] leading-relaxed text-muted">
           {t.pricing.note}
         </p>
       </Reveal>

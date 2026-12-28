@@ -14,14 +14,14 @@ export function Projects() {
   const list = projects[lang];
 
   return (
-    <section id="proyek" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="proyek" className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-20">
       <SectionHeading
         eyebrow={t.projects.eyebrow}
         title={t.projects.title}
         subtitle={t.projects.subtitle}
       />
       <Reveal delay={0.06}>
-        <p className="mx-auto mt-3 max-w-xl text-center text-xs leading-relaxed text-muted">
+        <p className="mx-auto mt-4 max-w-2xl text-center text-[13px] leading-relaxed text-muted">
           {t.projects.note}
         </p>
       </Reveal>

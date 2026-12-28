@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Optivweb Kendal — Studio web & AI";
+export const alt = "Klinik IT Udinus — Layanan Web & AI";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,11 +34,11 @@ export default function OpengraphImage() {
               fontWeight: 800,
             }}
           >
-            O
+            K
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
             <span style={{ fontSize: 44, fontWeight: 800, color: "#0C2B30" }}>
-              Optivweb
+              Klinik IT
             </span>
             <span
               style={{
@@ -48,7 +48,7 @@ export default function OpengraphImage() {
                 color: "#0E7490",
               }}
             >
-              KENDAL
+              UDINUS
             </span>
           </div>
         </div>
@@ -70,12 +70,12 @@ export default function OpengraphImage() {
             <span style={{ color: "#0E7490" }}>dengan AI di dalamnya.</span>
           </div>
           <span style={{ fontSize: 28, color: "#4B6470" }}>
-            Studio web &amp; AI dari Kendal · Fullstack · Integrasi AI
+            Layanan web &amp; AI dari Udinus, Semarang · Fullstack · Integrasi AI
           </span>
         </div>
 
         <div style={{ display: "flex", gap: 14 }}>
-          {["Fullstack", "Integrasi AI", "SEO", "Kendal · Semarang"].map((tag) => (
+          {["Fullstack", "Integrasi AI", "SEO", "Udinus · Semarang"].map((tag) => (
             <span
               key={tag}
               style={{

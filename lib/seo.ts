@@ -3,20 +3,19 @@ import { siteConfig } from "./config";
 export const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Optivweb Kendal",
-  alternateName: "Optivweb",
+  name: "Klinik IT Udinus",
+  alternateName: "Klinik IT",
   description:
-    "Studio web & AI dari Kendal. Jasa pembuatan website fullstack, toko online, dashboard, dan integrasi AI.",
+    "Layanan web & AI di lingkungan Udinus, Semarang. Jasa pembuatan website fullstack, toko online, dashboard, dan integrasi AI.",
   url: siteConfig.url,
   email: siteConfig.email,
   areaServed: [
-    { "@type": "City", name: "Kendal" },
     { "@type": "City", name: "Semarang" },
     { "@type": "AdministrativeArea", name: "Jawa Tengah" },
   ],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Kendal",
+    addressLocality: "Semarang",
     addressRegion: "Jawa Tengah",
     addressCountry: "ID",
   },

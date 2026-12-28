@@ -21,6 +21,7 @@ export interface Tech {
   name: string;
   color: string;
   category: string;
+  slug: string;
 }
 
 export interface Step {
@@ -168,6 +169,8 @@ export interface Content {
   chat: {
     title: string;
     subtitle: string;
+    launcher: string;
+    suggestionsLabel: string;
     greeting: string;
     placeholder: string;
     send: string;
@@ -181,26 +184,32 @@ export interface Content {
 }
 
 const techList: Tech[] = [
-  { name: "React", color: "#61DAFB", category: "Frontend" },
-  { name: "Next.js", color: "#0C2B30", category: "Frontend" },
-  { name: "TypeScript", color: "#3178C6", category: "Frontend" },
-  { name: "Tailwind", color: "#38BDF8", category: "Frontend" },
-  { name: "Go", color: "#00ADD8", category: "Backend" },
-  { name: "FastAPI", color: "#009688", category: "Backend" },
-  { name: "Python", color: "#3776AB", category: "Backend" },
-  { name: "Laravel", color: "#FF2D20", category: "Backend" },
-  { name: "PostgreSQL", color: "#4169E1", category: "Database" },
-  { name: "Supabase", color: "#3FCF8E", category: "Database" },
-  { name: "Docker", color: "#2496ED", category: "DevOps" },
-  { name: "Gemini AI", color: "#8E7CFF", category: "AI" },
+  { name: "React", color: "#61DAFB", category: "Frontend", slug: "react" },
+  { name: "Next.js", color: "#0C2B30", category: "Frontend", slug: "nextdotjs" },
+  { name: "SvelteKit", color: "#FF3E00", category: "Frontend", slug: "svelte" },
+  { name: "Nuxt.js", color: "#00DC82", category: "Frontend", slug: "nuxt" },
+  { name: "TypeScript", color: "#3178C6", category: "Frontend", slug: "typescript" },
+  { name: "Tailwind", color: "#38BDF8", category: "Frontend", slug: "tailwindcss" },
+  { name: "Go", color: "#00ADD8", category: "Backend", slug: "go" },
+  { name: "Gin", color: "#008ECF", category: "Backend", slug: "gin" },
+  { name: "FastAPI", color: "#009688", category: "Backend", slug: "fastapi" },
+  { name: "Python", color: "#3776AB", category: "Backend", slug: "python" },
+  { name: "Laravel", color: "#FF2D20", category: "Backend", slug: "laravel" },
+  { name: "PostgreSQL", color: "#4169E1", category: "Database", slug: "postgresql" },
+  { name: "Supabase", color: "#3FCF8E", category: "Database", slug: "supabase" },
+  { name: "Docker", color: "#2496ED", category: "DevOps", slug: "docker" },
+  { name: "Gemini AI", color: "#8E7CFF", category: "AI", slug: "googlegemini" },
+  { name: "Ollama", color: "#0C2B30", category: "AI", slug: "ollama" },
+  { name: "OpenAI", color: "#10A37F", category: "AI", slug: "openai" },
+  { name: "Anthropic", color: "#D97757", category: "AI", slug: "anthropic" },
 ];
 
 export const content: Record<Lang, Content> = {
   id: {
     meta: {
-      title: "Optivweb Kendal — Jasa Website Fullstack & Integrasi AI",
+      title: "Klinik IT Udinus — Jasa Website Fullstack & Integrasi AI",
       description:
-        "Studio web & AI dari Kendal. Jasa pembuatan website fullstack, toko online, dashboard, dan integrasi AI untuk bisnis di Kendal, Semarang, dan sekitarnya.",
+        "Klinik IT Udinus adalah layanan web & AI di lingkungan Udinus, Semarang. Jasa pembuatan website fullstack, toko online, dashboard, dan integrasi AI untuk bisnis, organisasi, dan komunitas di Semarang dan sekitarnya.",
     },
     nav: [
       { href: "#layanan", label: "Layanan" },
@@ -213,10 +222,10 @@ export const content: Record<Lang, Content> = {
     navCta: "Hubungi kami",
     langLabel: "Bahasa",
     hero: {
-      eyebrow: "Studio web & AI dari Kendal",
+      eyebrow: "Layanan web & AI dari Udinus, Semarang",
       title: "Website yang bekerja, dengan AI di dalamnya",
       subtitle:
-        "Optivweb membangun website fullstack dari Kendal untuk bisnis di Kendal, Semarang, dan sekitarnya — lalu menanam AI yang membalas pelanggan, membaca dokumen, dan merapikan data.",
+        "Klinik IT Udinus membangun website fullstack dari lingkungan Udinus, Semarang untuk bisnis, organisasi, dan komunitas di sekitarnya — lalu menanam AI yang membalas pelanggan, membaca dokumen, dan merapikan data.",
       ctaPrimary: "Jadwalkan konsultasi",
       ctaSecondary: "Lihat paket",
       chips: ["Chatbot AI", "Toko online", "Dashboard", "Pembayaran QRIS"],
@@ -224,7 +233,7 @@ export const content: Record<Lang, Content> = {
       stats: [
         { value: "Fullstack", label: "Dari desain sampai server" },
         { value: "AI-first", label: "Asisten yang benar-benar dipakai" },
-        { value: "Lokal", label: "Berbasis di Kendal" },
+        { value: "Lokal", label: "Berbasis di Udinus, Semarang" },
       ],
     },
     services: {
@@ -341,7 +350,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           title: "Konten & kata kunci",
-          desc: "Fokus pada kata kunci lokal seperti jasa website Kendal dan Semarang.",
+          desc: "Fokus pada kata kunci lokal seperti jasa website Semarang dan sekitarnya.",
         },
       ],
     },
@@ -385,9 +394,9 @@ export const content: Record<Lang, Content> = {
     },
     about: {
       eyebrow: "Tentang",
-      title: "Tentang Optivweb Kendal",
+      title: "Tentang Klinik IT Udinus",
       body: [
-        "Optivweb adalah studio web & AI yang lahir di Kendal. Kami membantu usaha dan organisasi membangun produk digital yang benar-benar dipakai — bukan sekadar tampil bagus.",
+        "Klinik IT Udinus adalah layanan web & AI yang berbasis di lingkungan Udinus, Semarang. Kami membantu bisnis, organisasi, dan komunitas membangun produk digital yang benar-benar dipakai — bukan sekadar tampil bagus.",
         "Anda berbicara langsung dengan orang yang mengerjakannya. Dari desain, kode, sampai server, semuanya ditangani satu tim.",
       ],
       values: [
@@ -407,12 +416,12 @@ export const content: Record<Lang, Content> = {
     },
     why: {
       eyebrow: "Kenapa kami",
-      title: "Kenapa memilih Optivweb",
+      title: "Kenapa memilih Klinik IT Udinus",
       subtitle: "Bukan janji manis — ini cara kami bekerja.",
       items: [
         {
           title: "Lokal & responsif",
-          desc: "Berbasis di Kendal, mudah dijangkau untuk bisnis di Kendal dan Semarang.",
+          desc: "Berbasis di Udinus, Semarang, mudah dijangkau untuk bisnis dan komunitas di Semarang dan sekitarnya.",
         },
         {
           title: "Transparan soal biaya",
@@ -449,7 +458,7 @@ export const content: Record<Lang, Content> = {
           a: "Ya. Setelah pelunasan, kode dan akses diserahkan lengkap dengan dokumentasi.",
         },
         {
-          q: "Bisa bekerja sama dari luar Kendal?",
+          q: "Bisa bekerja sama dari luar Semarang?",
           a: "Bisa. Kami terbiasa bekerja jarak jauh, dengan sesi daring yang terjadwal.",
         },
       ],
@@ -487,24 +496,28 @@ export const content: Record<Lang, Content> = {
       },
     },
     footer: {
-      tagline: "Studio web & AI dari Kendal.",
+      tagline: "Layanan web & AI dari Udinus, Semarang.",
       explore: "Jelajahi",
       contact: "Kontak",
       rights: "Seluruh hak cipta dilindungi.",
-      built: "Dibangun dengan Next.js di Kendal.",
+      built: "Dibangun dengan Next.js di Udinus, Semarang.",
     },
     chat: {
-      title: "Asisten Optivweb",
-      subtitle: "Tanya soal layanan, harga, atau proses.",
+      title: "Asisten Klinik IT Udinus",
+      subtitle: "Tanya asisten AI soal layanan, harga, atau proses.",
+      launcher: "Tanya Asisten AI",
+      suggestionsLabel: "Coba tanya:",
       greeting:
-        "Halo! Saya asisten Optivweb. Mau tanya soal layanan website, integrasi AI, atau paket harga?",
-      placeholder: "Tulis pertanyaan Anda...",
+        "Halo! Saya asisten AI Klinik IT Udinus. Mau tanya soal layanan website, integrasi AI, atau paket harga?",
+      placeholder: "Tanya asisten AI...",
       send: "Kirim",
       demoNote: "Asisten AI — jawaban bisa kurang tepat, konfirmasi ke tim untuk kepastian.",
       suggestions: [
         "Layanan apa saja yang ada?",
         "Berapa perkiraan biayanya?",
         "Bisa integrasi AI ke website lama?",
+        "Bisa buat toko online?",
+        "Berapa lama pengerjaannya?",
       ],
       thinking: "Mengetik...",
       error: "Maaf, asisten sedang tidak tersedia. Silakan hubungi WhatsApp.",
@@ -514,9 +527,9 @@ export const content: Record<Lang, Content> = {
   },
   en: {
     meta: {
-      title: "Optivweb Kendal — Fullstack Web & AI Integration Studio",
+      title: "Klinik IT Udinus — Fullstack Web & AI Integration",
       description:
-        "A web & AI studio from Kendal. Fullstack websites, online stores, dashboards, and AI integration for businesses in Kendal, Semarang, and beyond.",
+        "Klinik IT Udinus is a web & AI service at Udinus, Semarang. Fullstack websites, online stores, dashboards, and AI integration for businesses, organizations, and communities around Semarang.",
     },
     nav: [
       { href: "#layanan", label: "Services" },
@@ -529,10 +542,10 @@ export const content: Record<Lang, Content> = {
     navCta: "Get in touch",
     langLabel: "Language",
     hero: {
-      eyebrow: "A web & AI studio from Kendal",
+      eyebrow: "A web & AI service from Udinus, Semarang",
       title: "Websites that work, with AI inside",
       subtitle:
-        "Optivweb builds fullstack websites from Kendal for businesses in Kendal, Semarang, and beyond — then plants AI that answers customers, reads documents, and tidies your data.",
+        "Klinik IT Udinus builds fullstack websites from Udinus, Semarang for businesses, organizations, and communities nearby — then plants AI that answers customers, reads documents, and tidies your data.",
       ctaPrimary: "Book a consultation",
       ctaSecondary: "See pricing",
       chips: ["AI chatbot", "Online store", "Dashboard", "QRIS payments"],
@@ -540,7 +553,7 @@ export const content: Record<Lang, Content> = {
       stats: [
         { value: "Fullstack", label: "From design to server" },
         { value: "AI-first", label: "Assistants people actually use" },
-        { value: "Local", label: "Based in Kendal" },
+        { value: "Local", label: "Based at Udinus, Semarang" },
       ],
     },
     services: {
@@ -657,7 +670,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           title: "Content & keywords",
-          desc: "Focused on local keywords like web design Kendal and Semarang.",
+          desc: "Focused on local keywords like web design Semarang and nearby areas.",
         },
       ],
     },
@@ -701,9 +714,9 @@ export const content: Record<Lang, Content> = {
     },
     about: {
       eyebrow: "About",
-      title: "About Optivweb Kendal",
+      title: "About Klinik IT Udinus",
       body: [
-        "Optivweb is a web & AI studio born in Kendal. We help businesses and organizations build digital products people actually use — not just good-looking pages.",
+        "Klinik IT Udinus is a web & AI service based at Udinus, Semarang. We help businesses, organizations, and communities build digital products people actually use — not just good-looking pages.",
         "You talk directly to the people doing the work. From design, code, to server, it is handled by one team.",
       ],
       values: [
@@ -723,12 +736,12 @@ export const content: Record<Lang, Content> = {
     },
     why: {
       eyebrow: "Why us",
-      title: "Why choose Optivweb",
+      title: "Why choose Klinik IT Udinus",
       subtitle: "Not sweet promises — this is how we work.",
       items: [
         {
           title: "Local & responsive",
-          desc: "Based in Kendal, easy to reach for businesses in Kendal and Semarang.",
+          desc: "Based at Udinus, Semarang, easy to reach for businesses and communities around Semarang.",
         },
         {
           title: "Transparent pricing",
@@ -765,7 +778,7 @@ export const content: Record<Lang, Content> = {
           a: "Yes. After full payment, code and access are handed over with documentation.",
         },
         {
-          q: "Can we work together outside Kendal?",
+          q: "Can we work together outside Semarang?",
           a: "Yes. We are used to remote work with scheduled online sessions.",
         },
       ],
@@ -803,24 +816,28 @@ export const content: Record<Lang, Content> = {
       },
     },
     footer: {
-      tagline: "A web & AI studio from Kendal.",
+      tagline: "A web & AI service from Udinus, Semarang.",
       explore: "Explore",
       contact: "Contact",
       rights: "All rights reserved.",
-      built: "Built with Next.js in Kendal.",
+      built: "Built with Next.js at Udinus, Semarang.",
     },
     chat: {
-      title: "Optivweb Assistant",
-      subtitle: "Ask about services, pricing, or process.",
+      title: "Klinik IT Udinus Assistant",
+      subtitle: "Ask the AI assistant about services, pricing, or process.",
+      launcher: "Ask the AI Assistant",
+      suggestionsLabel: "Try asking:",
       greeting:
-        "Hi! I am the Optivweb assistant. Want to ask about website services, AI integration, or pricing?",
-      placeholder: "Type your question...",
+        "Hi! I am the Klinik IT Udinus AI assistant. Want to ask about website services, AI integration, or pricing?",
+      placeholder: "Ask the AI assistant...",
       send: "Send",
       demoNote: "AI assistant — answers may be imperfect, confirm with the team for certainty.",
       suggestions: [
         "What services do you offer?",
         "What is the estimated cost?",
         "Can you add AI to my existing site?",
+        "Can you build an online store?",
+        "How long does it take?",
       ],
       thinking: "Typing...",
       error: "Sorry, the assistant is unavailable. Please reach us on WhatsApp.",
