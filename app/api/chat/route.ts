@@ -139,7 +139,7 @@ export async function POST(req: NextRequest) {
     return streamText(fallbackReply(userText, lang));
   }
 
-  const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
   const ai = new GoogleGenAI({ apiKey });
 
   const contents = messages.map((m) => ({
