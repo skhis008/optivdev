@@ -3,20 +3,15 @@ import { siteConfig } from "./config";
 export const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Klinik IT Udinus",
-  alternateName: "Klinik IT",
+  name: "Optivdev",
+  alternateName: "Optivdev Web & AI",
   description:
-    "Layanan web & AI di lingkungan Udinus, Semarang. Jasa pembuatan website fullstack, toko online, dashboard, dan integrasi AI.",
+    "Layanan web & AI remote dari Indonesia. Jasa pembuatan website fullstack, toko online, dashboard, dan integrasi AI.",
   url: siteConfig.url,
   email: siteConfig.email,
-  areaServed: [
-    { "@type": "City", name: "Semarang" },
-    { "@type": "AdministrativeArea", name: "Jawa Tengah" },
-  ],
+  areaServed: [{ "@type": "Country", name: "Indonesia" }],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Semarang",
-    addressRegion: "Jawa Tengah",
     addressCountry: "ID",
   },
   sameAs: [siteConfig.socials.github, siteConfig.socials.linkedin],
