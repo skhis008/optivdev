@@ -1,13 +1,12 @@
 export const siteConfig = {
-  name: "Klinik IT",
-  badge: "Udinus",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://klinikit.dinus.biz.id").replace(
+  name: "Optivdev",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://optivdev.web.id").replace(
     /\/$/,
     "",
   ),
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "6281234567890",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "klinikit80@gmail.com",
-  location: process.env.NEXT_PUBLIC_LOCATION ?? "Udinus, Semarang",
+  location: process.env.NEXT_PUBLIC_LOCATION ?? "Remote, Indonesia",
   socials: {
     github: "https://github.com/skhis008",
     linkedin: "https://www.linkedin.com/in/alif-fahri-octavianto-bb25a1432",
