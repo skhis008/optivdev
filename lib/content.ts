@@ -363,14 +363,14 @@ export const content: Record<Lang, Content> = {
         {
           name: "Landing",
           tagline: "Untuk memperkenalkan usaha.",
-          price: "[Harga]",
+          price: "Mulai Rp650rb",
           features: ["Satu halaman responsif", "Formulir dan WhatsApp", "SEO dasar"],
           cta: "Pilih Landing",
         },
         {
           name: "Bisnis",
           tagline: "Website lengkap dengan asisten AI.",
-          price: "[Harga]",
+          price: "Mulai Rp2,2jt",
           features: [
             "Banyak halaman dan panel admin",
             "Chatbot dari data Anda",
@@ -382,7 +382,7 @@ export const content: Record<Lang, Content> = {
         {
           name: "Kustom",
           tagline: "Untuk sistem dengan alur khusus.",
-          price: "[Harga]",
+          price: "Mulai Rp4,5jt",
           features: [
             "Aplikasi web fullstack",
             "Integrasi API dan pembayaran",
@@ -683,14 +683,14 @@ export const content: Record<Lang, Content> = {
         {
           name: "Landing",
           tagline: "To introduce your business.",
-          price: "[Price]",
+          price: "From Rp650K",
           features: ["One responsive page", "Form and WhatsApp", "Basic SEO"],
           cta: "Choose Landing",
         },
         {
           name: "Business",
           tagline: "A full website with an AI assistant.",
-          price: "[Price]",
+          price: "From Rp2.2M",
           features: [
             "Multiple pages and admin panel",
             "Chatbot from your data",
@@ -702,7 +702,7 @@ export const content: Record<Lang, Content> = {
         {
           name: "Custom",
           tagline: "For systems with a special flow.",
-          price: "[Price]",
+          price: "From Rp4.5M",
           features: [
             "Fullstack web application",
             "API and payment integration",
