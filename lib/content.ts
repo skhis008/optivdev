@@ -207,9 +207,9 @@ const techList: Tech[] = [
 export const content: Record<Lang, Content> = {
   id: {
     meta: {
-      title: "Klinik IT Udinus — Jasa Website Fullstack & Integrasi AI",
+      title: "Optivdev — Jasa Website Fullstack & Integrasi AI",
       description:
-        "Klinik IT Udinus adalah layanan web & AI di lingkungan Udinus, Semarang. Jasa pembuatan website fullstack, toko online, dashboard, dan integrasi AI untuk bisnis, organisasi, dan komunitas di Semarang dan sekitarnya.",
+        "Optivdev adalah layanan web & AI remote dari Indonesia. Jasa pembuatan website fullstack, toko online, dashboard, dan integrasi AI untuk bisnis, organisasi, dan komunitas di seluruh Indonesia.",
     },
     nav: [
       { href: "#layanan", label: "Layanan" },
@@ -222,10 +222,10 @@ export const content: Record<Lang, Content> = {
     navCta: "Hubungi kami",
     langLabel: "Bahasa",
     hero: {
-      eyebrow: "Layanan web & AI dari Udinus, Semarang",
+      eyebrow: "Layanan web & AI dari Indonesia",
       title: "Website yang bekerja, dengan AI di dalamnya",
       subtitle:
-        "Klinik IT Udinus membangun website fullstack dari lingkungan Udinus, Semarang untuk bisnis, organisasi, dan komunitas di sekitarnya — lalu menanam AI yang membalas pelanggan, membaca dokumen, dan merapikan data.",
+        "Optivdev membangun website fullstack untuk bisnis, organisasi, dan komunitas di seluruh Indonesia — lalu menanam AI yang membalas pelanggan, membaca dokumen, dan merapikan data.",
       ctaPrimary: "Jadwalkan konsultasi",
       ctaSecondary: "Lihat paket",
       chips: ["Chatbot AI", "Toko online", "Dashboard", "Pembayaran QRIS"],
@@ -233,7 +233,7 @@ export const content: Record<Lang, Content> = {
       stats: [
         { value: "Fullstack", label: "Dari desain sampai server" },
         { value: "AI-first", label: "Asisten yang benar-benar dipakai" },
-        { value: "Lokal", label: "Berbasis di Udinus, Semarang" },
+        { value: "Remote", label: "Bekerja dari Indonesia" },
       ],
     },
     services: {
@@ -350,7 +350,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           title: "Konten & kata kunci",
-          desc: "Fokus pada kata kunci lokal seperti jasa website Semarang dan sekitarnya.",
+          desc: "Fokus pada kata kunci yang relevan seperti jasa website, web developer remote, dan integrasi AI.",
         },
       ],
     },
@@ -394,9 +394,9 @@ export const content: Record<Lang, Content> = {
     },
     about: {
       eyebrow: "Tentang",
-      title: "Tentang Klinik IT Udinus",
+      title: "Tentang Optivdev",
       body: [
-        "Klinik IT Udinus adalah layanan web & AI yang berbasis di lingkungan Udinus, Semarang. Kami membantu bisnis, organisasi, dan komunitas membangun produk digital yang benar-benar dipakai — bukan sekadar tampil bagus.",
+        "Optivdev adalah layanan web & AI yang bekerja secara remote dari Indonesia. Kami membantu bisnis, organisasi, dan komunitas membangun produk digital yang benar-benar dipakai — bukan sekadar tampil bagus.",
         "Anda berbicara langsung dengan orang yang mengerjakannya. Dari desain, kode, sampai server, semuanya ditangani satu tim.",
       ],
       values: [
@@ -416,12 +416,12 @@ export const content: Record<Lang, Content> = {
     },
     why: {
       eyebrow: "Kenapa kami",
-      title: "Kenapa memilih Klinik IT Udinus",
+      title: "Kenapa memilih Optivdev",
       subtitle: "Bukan janji manis — ini cara kami bekerja.",
       items: [
         {
-          title: "Lokal & responsif",
-          desc: "Berbasis di Udinus, Semarang, mudah dijangkau untuk bisnis dan komunitas di Semarang dan sekitarnya.",
+          title: "Remote & responsif",
+          desc: "Bekerja remote dari Indonesia, mudah dijangkau untuk bisnis dan komunitas di mana pun Anda berada.",
         },
         {
           title: "Transparan soal biaya",
@@ -458,8 +458,8 @@ export const content: Record<Lang, Content> = {
           a: "Ya. Setelah pelunasan, kode dan akses diserahkan lengkap dengan dokumentasi.",
         },
         {
-          q: "Bisa bekerja sama dari luar Semarang?",
-          a: "Bisa. Kami terbiasa bekerja jarak jauh, dengan sesi daring yang terjadwal.",
+          q: "Bisa bekerja sama secara remote?",
+          a: "Bisa. Kami memang bekerja remote dari Indonesia, dengan sesi daring yang terjadwal.",
         },
       ],
     },
@@ -496,19 +496,19 @@ export const content: Record<Lang, Content> = {
       },
     },
     footer: {
-      tagline: "Layanan web & AI dari Udinus, Semarang.",
+      tagline: "Layanan web & AI remote dari Indonesia.",
       explore: "Jelajahi",
       contact: "Kontak",
       rights: "Seluruh hak cipta dilindungi.",
-      built: "Dibangun dengan Next.js di Udinus, Semarang.",
+      built: "Dibangun dengan Next.js dari Indonesia.",
     },
     chat: {
-      title: "Asisten Klinik IT Udinus",
+      title: "Asisten Optivdev",
       subtitle: "Tanya asisten AI soal layanan, harga, atau proses.",
       launcher: "Tanya Asisten AI",
       suggestionsLabel: "Coba tanya:",
       greeting:
-        "Halo! Saya asisten AI Klinik IT Udinus. Mau tanya soal layanan website, integrasi AI, atau paket harga?",
+        "Halo! Saya asisten AI Optivdev. Mau tanya soal layanan website, integrasi AI, atau paket harga?",
       placeholder: "Tanya asisten AI...",
       send: "Kirim",
       demoNote: "Asisten AI — jawaban bisa kurang tepat, konfirmasi ke tim untuk kepastian.",
@@ -527,9 +527,9 @@ export const content: Record<Lang, Content> = {
   },
   en: {
     meta: {
-      title: "Klinik IT Udinus — Fullstack Web & AI Integration",
+      title: "Optivdev — Fullstack Web & AI Integration",
       description:
-        "Klinik IT Udinus is a web & AI service at Udinus, Semarang. Fullstack websites, online stores, dashboards, and AI integration for businesses, organizations, and communities around Semarang.",
+        "Optivdev is a remote web & AI service from Indonesia. Fullstack websites, online stores, dashboards, and AI integration for businesses, organizations, and communities across Indonesia.",
     },
     nav: [
       { href: "#layanan", label: "Services" },
@@ -542,10 +542,10 @@ export const content: Record<Lang, Content> = {
     navCta: "Get in touch",
     langLabel: "Language",
     hero: {
-      eyebrow: "A web & AI service from Udinus, Semarang",
+      eyebrow: "A web & AI service from Indonesia",
       title: "Websites that work, with AI inside",
       subtitle:
-        "Klinik IT Udinus builds fullstack websites from Udinus, Semarang for businesses, organizations, and communities nearby — then plants AI that answers customers, reads documents, and tidies your data.",
+        "Optivdev builds fullstack websites for businesses, organizations, and communities across Indonesia — then plants AI that answers customers, reads documents, and tidies your data.",
       ctaPrimary: "Book a consultation",
       ctaSecondary: "See pricing",
       chips: ["AI chatbot", "Online store", "Dashboard", "QRIS payments"],
@@ -553,7 +553,7 @@ export const content: Record<Lang, Content> = {
       stats: [
         { value: "Fullstack", label: "From design to server" },
         { value: "AI-first", label: "Assistants people actually use" },
-        { value: "Local", label: "Based at Udinus, Semarang" },
+        { value: "Remote", label: "Working from Indonesia" },
       ],
     },
     services: {
@@ -670,7 +670,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           title: "Content & keywords",
-          desc: "Focused on local keywords like web design Semarang and nearby areas.",
+          desc: "Focused on relevant keywords like web development, remote web developer, and AI integration.",
         },
       ],
     },
@@ -714,9 +714,9 @@ export const content: Record<Lang, Content> = {
     },
     about: {
       eyebrow: "About",
-      title: "About Klinik IT Udinus",
+      title: "About Optivdev",
       body: [
-        "Klinik IT Udinus is a web & AI service based at Udinus, Semarang. We help businesses, organizations, and communities build digital products people actually use — not just good-looking pages.",
+        "Optivdev is a web & AI service working remotely from Indonesia. We help businesses, organizations, and communities build digital products people actually use — not just good-looking pages.",
         "You talk directly to the people doing the work. From design, code, to server, it is handled by one team.",
       ],
       values: [
@@ -736,12 +736,12 @@ export const content: Record<Lang, Content> = {
     },
     why: {
       eyebrow: "Why us",
-      title: "Why choose Klinik IT Udinus",
+      title: "Why choose Optivdev",
       subtitle: "Not sweet promises — this is how we work.",
       items: [
         {
-          title: "Local & responsive",
-          desc: "Based at Udinus, Semarang, easy to reach for businesses and communities around Semarang.",
+          title: "Remote & responsive",
+          desc: "Working remotely from Indonesia, easy to reach for businesses and communities wherever you are.",
         },
         {
           title: "Transparent pricing",
@@ -778,8 +778,8 @@ export const content: Record<Lang, Content> = {
           a: "Yes. After full payment, code and access are handed over with documentation.",
         },
         {
-          q: "Can we work together outside Semarang?",
-          a: "Yes. We are used to remote work with scheduled online sessions.",
+          q: "Can we work together remotely?",
+          a: "Yes. We work remotely from Indonesia with scheduled online sessions.",
         },
       ],
     },
@@ -816,19 +816,19 @@ export const content: Record<Lang, Content> = {
       },
     },
     footer: {
-      tagline: "A web & AI service from Udinus, Semarang.",
+      tagline: "A remote web & AI service from Indonesia.",
       explore: "Explore",
       contact: "Contact",
       rights: "All rights reserved.",
-      built: "Built with Next.js at Udinus, Semarang.",
+      built: "Built with Next.js from Indonesia.",
     },
     chat: {
-      title: "Klinik IT Udinus Assistant",
+      title: "Optivdev Assistant",
       subtitle: "Ask the AI assistant about services, pricing, or process.",
       launcher: "Ask the AI Assistant",
       suggestionsLabel: "Try asking:",
       greeting:
-        "Hi! I am the Klinik IT Udinus AI assistant. Want to ask about website services, AI integration, or pricing?",
+        "Hi! I am the Optivdev AI assistant. Want to ask about website services, AI integration, or pricing?",
       placeholder: "Ask the AI assistant...",
       send: "Send",
       demoNote: "AI assistant — answers may be imperfect, confirm with the team for certainty.",
