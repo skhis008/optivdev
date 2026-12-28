@@ -139,7 +139,11 @@ export async function POST(req: NextRequest) {
     return streamText(fallbackReply(userText, lang));
   }
 
-  const model = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
+  const defaultModel = "gemini-3.5-flash-lite";
+  const configuredModel = process.env.GEMINI_MODEL?.trim();
+  const models = Array.from(
+    new Set([configuredModel, defaultModel].filter(Boolean)),
+  ) as string[];
   const ai = new GoogleGenAI({ apiKey });
 
   const contents = messages.map((m) => ({
@@ -152,28 +156,37 @@ export async function POST(req: NextRequest) {
     async start(controller) {
       let sent = false;
       try {
-        const response = await ai.models.generateContentStream({
-          model,
-          contents,
-          config: {
-            systemInstruction: systemPrompt(lang),
-            temperature: 0.6,
-            maxOutputTokens: 512,
-          },
-        });
+        for (const model of models) {
+          try {
+            const response = await ai.models.generateContentStream({
+              model,
+              contents,
+              config: {
+                systemInstruction: systemPrompt(lang),
+                temperature: 0.6,
+                maxOutputTokens: 512,
+              },
+            });
 
-        for await (const chunk of response) {
-          const text = chunk.text;
-          if (text) {
-            sent = true;
-            controller.enqueue(encoder.encode(text));
+            for await (const chunk of response) {
+              const text = chunk.text;
+              if (text) {
+                sent = true;
+                controller.enqueue(encoder.encode(text));
+              }
+            }
+
+            if (sent) return;
+          } catch (error) {
+            console.error(
+              "chat:gemini_error",
+              model,
+              error instanceof Error ? error.message : "unknown",
+            );
+            if (sent) break;
           }
         }
-      } catch (error) {
-        console.error(
-          "chat:gemini_error",
-          error instanceof Error ? error.message : "unknown",
-        );
+
         if (!sent) {
           controller.enqueue(encoder.encode(fallbackReply(userText, lang)));
         }
