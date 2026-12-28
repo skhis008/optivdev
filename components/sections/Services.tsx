@@ -17,7 +17,7 @@ function Mock({ kind }: { kind: FeatureCard["mock"] }) {
           Masih, Kak. Mau dikirim ke kota mana?
         </div>
         <div className="ml-auto max-w-[60%] rounded-[14px] rounded-br-[5px] bg-ink px-3.5 py-2 text-xs font-medium text-white shadow-sm">
-          Semarang
+          Bandung
         </div>
       </div>
     );
