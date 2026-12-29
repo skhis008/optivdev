@@ -10,6 +10,8 @@ export const siteConfig = {
     github: "https://github.com/skhis008",
     linkedin: "https://www.linkedin.com/in/alif-fahri-octavianto-bb25a1432",
     instagram: "https://instagram.com/",
+    fastwork:
+      "https://fastwork.id/byob/KCOAC3Oc15?openExternalBrowser=1&source=byob",
   },
 } as const;
 

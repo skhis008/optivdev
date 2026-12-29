@@ -14,7 +14,11 @@ export const jsonLd = {
     "@type": "PostalAddress",
     addressCountry: "ID",
   },
-  sameAs: [siteConfig.socials.github, siteConfig.socials.linkedin],
+  sameAs: [
+    siteConfig.socials.github,
+    siteConfig.socials.linkedin,
+    siteConfig.socials.fastwork,
+  ],
   priceRange: "Rp",
   knowsAbout: [
     "Fullstack web development",

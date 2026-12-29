@@ -79,15 +79,32 @@ export function Contact() {
               {t.contact.subtitle}
             </p>
 
-            <a
-              href={whatsappLink(waMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tm-btn tm-btn-dark mt-6"
-            >
-              <Icon name="chat" size={18} />
-              {t.contact.whatsapp}
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappLink(waMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tm-btn tm-btn-dark"
+              >
+                <Icon name="chat" size={18} />
+                {t.contact.whatsapp}
+              </a>
+              <a
+                href={siteConfig.socials.fastwork}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Fastwork"
+                className="tm-btn tm-btn-ghost"
+              >
+                <img
+                  src="/tech/fastwork.svg"
+                  alt=""
+                  width={86}
+                  height={22}
+                  className="h-[22px] w-auto"
+                />
+              </a>
+            </div>
 
             <ul className="mt-8 space-y-3 text-sm">
               <li>

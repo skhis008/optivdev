@@ -5,10 +5,16 @@ import { siteConfig, whatsappLink } from "@/lib/config";
 import { Wordmark } from "@/components/ui/Monogram";
 import { Icon } from "@/components/ui/Icon";
 
-const socials = [
+const socials: { label: string; href: string; icon: string; wide?: boolean }[] = [
   { label: "GitHub", href: siteConfig.socials.github, icon: "/tech/github.svg" },
   { label: "LinkedIn", href: siteConfig.socials.linkedin, icon: "/tech/linkedin.svg" },
   { label: "Instagram", href: siteConfig.socials.instagram, icon: "/tech/instagram.svg" },
+  {
+    label: "Fastwork",
+    href: siteConfig.socials.fastwork,
+    icon: "/tech/fastwork.svg",
+    wide: true,
+  },
 ];
 
 export function Footer() {
@@ -28,7 +34,7 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-muted">
               {t.footer.tagline}
             </p>
-            <div className="mt-5 flex gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {socials.map((social) => (
                 <a
                   key={social.label}
@@ -36,14 +42,16 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-[13px] bg-mist transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-tint"
+                  className={`inline-flex h-11 items-center justify-center rounded-[13px] bg-mist transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-tint ${
+                    social.wide ? "px-3" : "w-11"
+                  }`}
                 >
                   <img
                     src={social.icon}
                     alt=""
-                    width={18}
-                    height={18}
-                    className="h-[18px] w-[18px]"
+                    width={social.wide ? 78 : 18}
+                    height={social.wide ? 20 : 18}
+                    className={social.wide ? "h-5 w-auto" : "h-[18px] w-[18px]"}
                   />
                 </a>
               ))}
