@@ -31,7 +31,7 @@ export function ProjectCard({
           src={project.image}
           alt={project.title}
           fill
-          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 360px"
+          sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 520px"
           className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
         />
         <span className="tm-pill absolute left-3 top-3 bg-white/90 text-brand shadow-[var(--shadow-sm)] backdrop-blur">

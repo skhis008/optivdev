@@ -14,7 +14,7 @@ export function Projects() {
   const list = projects[lang];
 
   return (
-    <section id="proyek" className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-20">
+    <section id="proyek" className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <SectionHeading
         eyebrow={t.projects.eyebrow}
         title={t.projects.title}
@@ -26,7 +26,7 @@ export function Projects() {
         </p>
       </Reveal>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {list.map((project, i) => (
           <Reveal key={project.id} delay={(i % 3) * 0.08} className="h-full">
             <ProjectCard
