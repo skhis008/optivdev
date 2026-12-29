@@ -1,15 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import {
+  cleanHeaderText,
   cleanText,
   escapeHtml,
   getClientIp,
   isSameOrigin,
   rateLimit,
-  tooLarge,
+  readJsonBody,
 } from "@/lib/security";
 
 export const runtime = "nodejs";
+
+const emailPattern =
+  /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 
 const schema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -17,7 +21,7 @@ const schema = z.object({
     .string()
     .trim()
     .max(180)
-    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "invalid_email"),
+    .regex(emailPattern, "invalid_email"),
   phone: z.string().trim().max(40).optional().default(""),
   service: z.string().trim().max(120).optional().default(""),
   message: z.string().trim().min(1).max(2000),
@@ -50,10 +54,6 @@ export async function POST(req: NextRequest) {
     return json({ ok: false, error: "forbidden" }, 403);
   }
 
-  if (tooLarge(req, 12_000)) {
-    return json({ ok: false, error: "payload_too_large" }, 413);
-  }
-
   const ip = getClientIp(req);
   const limit = rateLimit(`contact:${ip}`, 5, 10 * 60 * 1000);
   if (!limit.ok) {
@@ -64,14 +64,15 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let payload: unknown;
-  try {
-    payload = await req.json();
-  } catch {
-    return json({ ok: false, error: "invalid_json" }, 400);
+  const body = await readJsonBody(req, 12_000);
+  if (!body.ok) {
+    return json(
+      { ok: false, error: body.error },
+      body.error === "payload_too_large" ? 413 : 400,
+    );
   }
 
-  const parsed = schema.safeParse(payload);
+  const parsed = schema.safeParse(body.data);
   if (!parsed.success) {
     return json({ ok: false, error: "invalid_input" }, 400);
   }
@@ -104,12 +105,18 @@ export async function POST(req: NextRequest) {
   }
   const sender = parseSender(fromRaw);
 
+  const name = cleanHeaderText(data.name, 120);
+  const email = cleanHeaderText(data.email, 180);
+  const phone = cleanHeaderText(data.phone, 40);
+  const service = cleanHeaderText(data.service, 120);
   const safe = {
-    name: escapeHtml(cleanText(data.name, 120)),
-    email: escapeHtml(cleanText(data.email, 180)),
-    phone: escapeHtml(cleanText(data.phone, 40)),
-    service: escapeHtml(cleanText(data.service, 120)),
-    message: escapeHtml(cleanText(data.message, 2000)).replace(/\n/g, "<br>"),
+    name: escapeHtml(name),
+    email: escapeHtml(email),
+    phone: escapeHtml(phone),
+    service: escapeHtml(service),
+    message: escapeHtml(
+      cleanText(data.message, 2000).replace(/\r\n?/g, "\n"),
+    ).replace(/\n/g, "<br>"),
   };
 
   const html = `
@@ -137,9 +144,9 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         sender,
         to,
-        subject: `[Optivdev] Pesan baru dari ${cleanText(data.name, 120)}`,
+        subject: `[Optivdev] Pesan baru dari ${name}`,
         htmlContent: html,
-        replyTo: { email: data.email, name: cleanText(data.name, 120) },
+        replyTo: { email, name },
       }),
     });
 

@@ -5,7 +5,7 @@ import {
   getClientIp,
   isSameOrigin,
   rateLimit,
-  tooLarge,
+  readJsonBody,
 } from "@/lib/security";
 import type { Lang } from "@/lib/content";
 
@@ -133,10 +133,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 
-  if (tooLarge(req, 24_000)) {
-    return NextResponse.json({ error: "payload_too_large" }, { status: 413 });
-  }
-
   const ip = getClientIp(req);
   const limit = rateLimit(`chat:${ip}`, 20, 5 * 60 * 1000);
   if (!limit.ok) {
@@ -146,19 +142,23 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let payload: unknown;
-  try {
-    payload = await req.json();
-  } catch {
-    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+  const body = await readJsonBody(req, 24_000);
+  if (!body.ok) {
+    return NextResponse.json(
+      { error: body.error },
+      { status: body.error === "payload_too_large" ? 413 : 400 },
+    );
   }
 
-  const parsed = schema.safeParse(payload);
+  const parsed = schema.safeParse(body.data);
   if (!parsed.success) {
     return NextResponse.json({ error: "invalid_input" }, { status: 400 });
   }
 
   const { messages, lang } = parsed.data;
+  if (messages[messages.length - 1]?.role !== "user") {
+    return NextResponse.json({ error: "invalid_input" }, { status: 400 });
+  }
   const lastUser = [...messages].reverse().find((m) => m.role === "user");
   const userText = lastUser?.content ?? "";
 

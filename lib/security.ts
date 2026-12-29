@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { isIP } from "node:net";
 
 interface Bucket {
   count: number;
@@ -49,10 +50,22 @@ export function rateLimit(
   return { ok: true, remaining: limit - entry.count, retryAfter: 0 };
 }
 
+function firstValidIp(header: string | null): string | null {
+  if (!header) return null;
+  for (const part of header.split(",")) {
+    const ip = part.trim();
+    if (isIP(ip) !== 0) return ip;
+  }
+  return null;
+}
+
 export function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]!.trim();
-  return req.headers.get("x-real-ip") ?? "unknown";
+  return (
+    firstValidIp(req.headers.get("x-vercel-forwarded-for")) ??
+    firstValidIp(req.headers.get("x-real-ip")) ??
+    firstValidIp(req.headers.get("x-forwarded-for")) ??
+    "unknown"
+  );
 }
 
 function normalizeHost(value: string): string {
@@ -105,9 +118,57 @@ export function cleanText(value: string, max: number): string {
     .slice(0, max);
 }
 
-export function tooLarge(req: NextRequest, maxBytes: number): boolean {
-  const raw = req.headers.get("content-length");
-  if (!raw) return false;
-  const size = Number(raw);
-  return Number.isFinite(size) && size > maxBytes;
+export function cleanHeaderText(value: string, max: number): string {
+  return cleanText(value, max)
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+export type JsonBodyResult =
+  | { ok: true; data: unknown }
+  | { ok: false; error: "payload_too_large" | "invalid_json" };
+
+export async function readJsonBody(
+  req: NextRequest,
+  maxBytes: number,
+): Promise<JsonBodyResult> {
+  const header = req.headers.get("content-length");
+  if (header) {
+    const length = Number(header);
+    if (Number.isFinite(length) && length > maxBytes) {
+      return { ok: false, error: "payload_too_large" };
+    }
+  }
+
+  if (!req.body) return { ok: false, error: "invalid_json" };
+
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => undefined);
+        return { ok: false, error: "payload_too_large" };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { ok: false, error: "invalid_json" };
+  }
+
+  try {
+    const body = Buffer.concat(
+      chunks.map((chunk) => Buffer.from(chunk)),
+    ).toString("utf8");
+    return { ok: true, data: JSON.parse(body) as unknown };
+  } catch {
+    return { ok: false, error: "invalid_json" };
+  }
 }
