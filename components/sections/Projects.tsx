@@ -26,9 +26,9 @@ export function Projects() {
         </p>
       </Reveal>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {list.map((project, i) => (
-          <Reveal key={project.id} delay={(i % 2) * 0.08}>
+          <Reveal key={project.id} delay={(i % 3) * 0.08} className="h-full">
             <ProjectCard
               project={project}
               onOpen={() => setSelected(project)}

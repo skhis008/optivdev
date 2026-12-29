@@ -31,7 +31,7 @@ export function ProjectCard({
           src={project.image}
           alt={project.title}
           fill
-          sizes="(max-width: 768px) 100vw, 380px"
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 360px"
           className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
         />
         <span className="tm-pill absolute left-3 top-3 bg-white/90 text-brand shadow-[var(--shadow-sm)] backdrop-blur">
@@ -57,7 +57,7 @@ export function ProjectCard({
         <button
           type="button"
           onClick={onOpen}
-          className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-brand transition-colors hover:text-brand-deep"
+          className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-semibold text-brand transition-colors hover:text-brand-deep"
         >
           {viewCase}
           <Icon name="arrow-right" size={16} />
