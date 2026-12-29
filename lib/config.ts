@@ -4,7 +4,7 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.optivdev.web.id"
   ).replace(/\/$/, ""),
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "6287857428178",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "helo@optivdev.web.id",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "halo@optivdev.web.id",
   location: process.env.NEXT_PUBLIC_LOCATION ?? "Remote, Indonesia",
   socials: {
     github: "https://github.com/skhis008",
