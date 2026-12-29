@@ -55,6 +55,10 @@ export function getClientIp(req: NextRequest): string {
   return req.headers.get("x-real-ip") ?? "unknown";
 }
 
+function normalizeHost(value: string): string {
+  return value.toLowerCase().replace(/^www\./, "");
+}
+
 /**
  * Basic CSRF guard: reject cross-site browser requests.
  * Requests without Origin (e.g. server-to-server) are allowed, but still
@@ -66,7 +70,7 @@ export function isSameOrigin(req: NextRequest): boolean {
 
   if (origin) {
     try {
-      return new URL(origin).host === host;
+      return normalizeHost(new URL(origin).host) === normalizeHost(host ?? "");
     } catch {
       return false;
     }
