@@ -88,8 +88,6 @@ function Mock({ kind }: { kind: FeatureCard["mock"] }) {
 }
 
 const spans = ["md:col-span-4", "md:col-span-2", "md:col-span-2", "md:col-span-4"];
-const icons = ["chat", "layers", "bolt", "sparkles"] as const;
-const tileClasses = ["", "tm-tile-ink", "tm-tile-amber", ""];
 
 export function Services() {
   const { t } = useLang();
@@ -107,11 +105,6 @@ export function Services() {
           <Reveal key={card.title} delay={i * 0.06} className={spans[i]}>
             <article className="tm-card tm-card-hover group flex h-full flex-col overflow-hidden">
               <div className="tm-viz relative h-56 overflow-hidden border-b border-line-2">
-                <span
-                  className={`tm-tile absolute left-5 top-5 z-10 h-12 w-12 rounded-[16px] ${tileClasses[i]}`}
-                >
-                  <Icon name={icons[i]} size={22} />
-                </span>
                 <Mock kind={card.mock} />
               </div>
               <div className="p-6 sm:p-7">

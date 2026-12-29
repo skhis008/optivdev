@@ -91,12 +91,12 @@ export function Navbar() {
                   {item.label}
                 </a>
               ))}
-              <div className="mt-1.5 grid grid-cols-2 items-center gap-2 border-t border-line-2 pt-2.5">
-                <LanguageToggle />
+              <div className="mt-1.5 flex flex-col gap-2 border-t border-line-2 pt-2.5">
+                <LanguageToggle fill />
                 <a
                   href="#kontak"
                   onClick={() => setOpen(false)}
-                  className="tm-btn tm-btn-dark tm-btn-sm"
+                  className="tm-btn tm-btn-dark tm-btn-sm tm-btn-block"
                 >
                   {t.navCta}
                 </a>
