@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
-import { Resend } from "resend";
 import {
   cleanText,
   escapeHtml,
@@ -25,6 +24,15 @@ const schema = z.object({
   website: z.string().max(500).optional().default(""),
   lang: z.enum(["id", "en"]).optional().default("id"),
 });
+
+function parseSender(value: string) {
+  const trimmed = value.trim();
+  const match = trimmed.match(/^(.*?)\s*<([^>\s]+)>$/);
+  if (match) {
+    return { name: match[1].trim() || "Optivdev", email: match[2].trim() };
+  }
+  return { name: "Optivdev", email: trimmed };
+}
 
 function json(
   data: Record<string, unknown>,
@@ -75,15 +83,26 @@ export async function POST(req: NextRequest) {
     return json({ ok: true });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from =
+  const apiKey =
+    process.env.BREVO_API_KEY ?? process.env.RESEND_API_KEY;
+  const toRaw = process.env.CONTACT_TO_EMAIL;
+  const fromRaw =
     process.env.CONTACT_FROM_EMAIL ??
-    "OptivDev <noreply@optivdev.web.id>";
+    "Optivdev <noreply@optivdev.web.id>";
 
-  if (!apiKey || !to) {
+  if (!apiKey || !toRaw) {
     return json({ ok: false, fallback: true });
   }
+
+  const to = toRaw
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean)
+    .map((email) => ({ email }));
+  if (to.length === 0) {
+    return json({ ok: false, fallback: true });
+  }
+  const sender = parseSender(fromRaw);
 
   const safe = {
     name: escapeHtml(cleanText(data.name, 120)),
@@ -108,17 +127,24 @@ export async function POST(req: NextRequest) {
   `;
 
   try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from,
-      to,
-      subject: `[Optivdev] Pesan baru dari ${cleanText(data.name, 120)}`,
-      replyTo: data.email,
-      html,
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+        "api-key": apiKey,
+      },
+      body: JSON.stringify({
+        sender,
+        to,
+        subject: `[Optivdev] Pesan baru dari ${cleanText(data.name, 120)}`,
+        htmlContent: html,
+        replyTo: { email: data.email, name: cleanText(data.name, 120) },
+      }),
     });
 
-    if (error) {
-      console.error("contact:resend_error", error.name);
+    if (!response.ok) {
+      console.error("contact:brevo_error", response.status);
       return json({ ok: false, error: "send_failed" }, 502);
     }
 
