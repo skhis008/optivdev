@@ -32,7 +32,7 @@ Facts:
 - Services: fullstack website development (company profile, landing pages, online stores & ordering, dashboards and internal systems) and AI integration (customer-service assistants, document Q&A, automated summaries and data processing).
 - Tech stack: Next.js, React, TypeScript, Go, FastAPI, Python, PostgreSQL, Supabase, Docker, Gemini AI.
 - Process: consultation -> design -> development (with a testable preview) -> launch & support.
-- Pricing: packages Landing, Business, and Custom. Exact prices depend on scope and are not fixed. Never invent numbers; invite the user to consult via WhatsApp or email for a quote.
+- Pricing: Landing starts at Rp650rb; AI & Web Integration (Integrasi AI & Web) starts at Rp1,2jt; Custom (Kustom) price depends on the brief for custom web or web + AI automation. Never invent numbers beyond these starting prices; for Custom or an exact quote, invite the user to consult via WhatsApp or fill in the contact form.
 - Location: Remote, Indonesia. Serves clients across Indonesia and internationally, working remotely.
 - Website: the Optivdev website was designed and built by the Optivdev team. If asked who made or built it, answer that it was built by the Optivdev team.
 
@@ -63,8 +63,8 @@ function fallbackReply(userText: string, lang: Lang): string {
 
   if (/harga|biaya|tarif|price|cost|budget/.test(q)) {
     return id
-      ? "Harga menyesuaikan ruang lingkup. Ada paket Landing, Bisnis, dan Kustom. Untuk perkiraan biaya yang akurat, yuk konsultasi gratis lewat WhatsApp atau email — tim kami akan menghitungkannya."
-      : "Pricing depends on scope. We offer Landing, Business, and Custom packages. For an accurate estimate, let's have a free consultation via WhatsApp or email — our team will work it out for you.";
+      ? "Ada paket Landing mulai Rp650rb, Integrasi AI & Web mulai Rp1,2jt, dan Kustom yang harganya menyesuaikan deskripsi custom web atau web + otomasi AI. Untuk penawaran pasti, konsultasi gratis lewat WhatsApp atau isi form kontak."
+      : "We have Landing from Rp650K, AI & Web Integration from Rp1.2M, and Custom priced by the brief for custom web or web + AI automation. For an exact quote, consult for free via WhatsApp or the contact form.";
   }
 
   if (/\b(ai|chatbot|gemini|otomasi|automation)\b|integrasi/.test(q)) {

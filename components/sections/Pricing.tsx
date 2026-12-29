@@ -35,7 +35,7 @@ export function Pricing() {
                 {plan.name}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{plan.tagline}</p>
-              <div className="mt-5 font-display text-[34px] font-semibold leading-none tracking-[-0.03em] text-ink">
+              <div className="mt-5 font-display text-[clamp(26px,2.6vw,34px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
                 {plan.price}
               </div>
               <ul className="mb-6 mt-6 space-y-0">
