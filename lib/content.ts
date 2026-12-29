@@ -164,7 +164,6 @@ export interface Content {
     explore: string;
     contact: string;
     rights: string;
-    built: string;
   };
   chat: {
     title: string;
@@ -501,7 +500,6 @@ export const content: Record<Lang, Content> = {
       explore: "Jelajahi",
       contact: "Kontak",
       rights: "Seluruh hak cipta dilindungi.",
-      built: "Dibangun dengan Next.js dari Indonesia.",
     },
     chat: {
       title: "Asisten Optivdev",
@@ -822,7 +820,6 @@ export const content: Record<Lang, Content> = {
       explore: "Explore",
       contact: "Contact",
       rights: "All rights reserved.",
-      built: "Built with Next.js from Indonesia.",
     },
     chat: {
       title: "Optivdev Assistant",

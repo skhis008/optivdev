@@ -106,9 +106,6 @@ export function Footer() {
             <p className="font-display text-[14.5px] font-semibold tracking-[-0.01em] text-ink">
               {siteConfig.location}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              {t.footer.built}
-            </p>
           </div>
         </div>
 
